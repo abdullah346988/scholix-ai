@@ -1,18 +1,18 @@
 {
   "site": {
     "name": "SCHOLIX AI",
-    "title": "SCHOLIX AI | GHS Mano Chak — Government High School Mano Chak, Classes 6-10",
-    "description": "SCHOLIX AI is the free AI study companion for Government High School Mano Chak (GHS Mano Chak), founded by Abdullah Gondal. PCTB books for Classes 6 to 10, past papers, guess papers and a 24/7 AI tutor for BISE Gujranwala students.",
-    "keywords": "SCHOLIX AI, GHS Mano Chak, Government High School Mano Chak, Mano Chak school, BISE Gujranwala, PCTB books, Class 10 guess paper, Class 9 guess paper, past papers, AI tutor Pakistan, Abdullah Gondal",
-    "url": ""
+    "title": "SCHOLIX AI by Abdullah Gondal | GHS Mano Chak — Government High School Mano Chak, Classes 6-10",
+    "description": "SCHOLIX AI by Abdullah Gondal is the free AI learning platform for Government High School Mano Chak (GHS Mano Chak / Govt High School Chak Mano), Mano Chak, Phalia, Mandi Bahauddin. Free PCTB books for Classes 6 to 10, BISE Gujranwala board exam preparation, past papers, matric guess papers and a 24/7 AI tutor for school students in Punjab, Pakistan.",
+    "keywords": "SCHOLIX AI, SCHOLIX AI GHS, Scholix AI Mano Chak, SCHOLIX AI by Abdullah Gondal, Abdullah Gondal founder, GHS Mano Chak, Government High School Mano Chak, Govt High School Chak Mano, Mano Chak school, school in Mano Chak, Phalia school, Mandi Bahauddin school, BISE Gujranwala, BISE Gujranwala board exam preparation, PCTB books, free PCTB books class 6, class 7, class 8, class 9, class 10, free textbooks Punjab, Punjab Textbook Board books, matric guess papers, class 10 guess paper, class 9 guess paper, past papers BISE Gujranwala, class 9 notes, class 10 notes, AI tutor for students, free AI tutor Pakistan, school learning app Pakistan, online study Classes 6 to 10",
+    "url": "https://scholix-ai-ghs.vercel.app"
   },
   "school": {
     "name": "Government High School Mano Chak",
     "short": "GHS Mano Chak",
     "board": "BISE Gujranwala",
     "classes": "Classes 6-10",
-    "address": "Mano Chak, District Gujranwala, Punjab, Pakistan",
-    "area": "Mano Chak, Gujranwala, Punjab, Pakistan"
+    "address": "Mano Chak, Tehsil Phalia, District Mandi Bahauddin, Punjab, Pakistan",
+    "area": "Mano Chak, Phalia, Mandi Bahauddin, Punjab, Pakistan"
   },
   "founder": {
     "name": "Abdullah Gondal",
@@ -24,9 +24,9 @@
     "whatsapp": "923706391618"
   },
   "hero": {
-    "eyebrow": "AI Study Companion • GHS Mano Chak",
-    "heading": "Your AI study companion for Classes 6–10",
-    "lead": "Ask a question, speak it in English, or capture a page from your book. SCHOLIX AI gives clear, step-by-step answers with PCTB books and board-focused preparation for Government High School Mano Chak students."
+    "eyebrow": "SCHOLIX AI by Abdullah Gondal • GHS Mano Chak",
+    "heading": "SCHOLIX AI — free AI study companion for GHS Mano Chak, Classes 6–10",
+    "lead": "SCHOLIX AI, founded by Abdullah Gondal for Government High School Mano Chak (Govt High School Chak Mano) in Mano Chak, Phalia, Mandi Bahauddin, gives Classes 6 to 10 students free PCTB books, past papers, matric guess papers and a 24/7 AI tutor for BISE Gujranwala board exam preparation."
   },
   "features": [
     {
@@ -538,17 +538,7 @@
       "pdfUrl": ""
     }
   ],
-  "papers": [
-    {
-      "classLevel": 7,
-      "subject": "Mathematics",
-      "title": "Class 7 Mathematics — Mid-Term SBA Paper with Answer Key",
-      "year": "2026-27",
-      "type": "School Paper",
-      "description": "Mid-Term School-Based Assessment (SBA) 2026-27, Grade 7 Mathematics paper with answer key.",
-      "fileUrl": "/files/class-7-maths-sba-paper.pdf"
-    }
-  ],
+  "papers": [],
   "guessPapers": [],
   "posts": [
     {
@@ -588,11 +578,11 @@
     },
     {
       "q": "What is GHS Mano Chak?",
-      "a": "GHS Mano Chak is Government High School Mano Chak, a government high school in Mano Chak, District Gujranwala, Punjab, Pakistan. Its students study Classes 6 to 10 under the BISE Gujranwala board."
+      "a": "GHS Mano Chak is Government High School Mano Chak, a government high school in Mano Chak, Tehsil Phalia, District Mandi Bahauddin, Punjab, Pakistan. Its students study Classes 6 to 10 under the BISE Gujranwala board."
     },
     {
       "q": "What is Government High School Mano Chak?",
-      "a": "Government High School Mano Chak (GHS Mano Chak) is a public high school in Mano Chak, Gujranwala, Punjab, Pakistan, teaching Classes 6 to 10 with the PCTB curriculum and BISE Gujranwala board exams."
+      "a": "Government High School Mano Chak (GHS Mano Chak) is a public high school in Mano Chak, Phalia, Mandi Bahauddin, Punjab, Pakistan, teaching Classes 6 to 10 with the PCTB curriculum and BISE Gujranwala board exams."
     },
     {
       "q": "Which classes does SCHOLIX AI support?",
@@ -605,6 +595,34 @@
     {
       "q": "How can I contact SCHOLIX AI?",
       "a": "You can contact the founder, Abdullah Gondal, by email at bhaiabdullahgondal@gmail.com or on WhatsApp at +92 370 6391618."
+    },
+    {
+      "q": "Which school is SCHOLIX AI for?",
+      "a": "SCHOLIX AI is made for Government High School Mano Chak (GHS Mano Chak / Govt High School Chak Mano) in Mano Chak, Tehsil Phalia, District Mandi Bahauddin, Punjab, Pakistan. Its Classes 6 to 10 students prepare for the BISE Gujranwala board."
+    },
+    {
+      "q": "Is SCHOLIX AI GHS Mano Chak the same as scholix.pk?",
+      "a": "No. SCHOLIX AI GHS Mano Chak (scholix-ai-ghs.vercel.app) is a separate, free school learning platform founded by Abdullah Gondal for Government High School Mano Chak students in Classes 6 to 10. It is not affiliated with scholix.pk or any other Scholix website."
+    },
+    {
+      "q": "Where can GHS Mano Chak students get free PCTB books?",
+      "a": "GHS Mano Chak students can read free PCTB textbooks for Classes 6, 7, 8, 9 and 10 in the SCHOLIX AI Books Library, organized by class and subject, at scholix-ai-ghs.vercel.app/books."
+    },
+    {
+      "q": "Where can I find BISE Gujranwala past papers and matric guess papers?",
+      "a": "SCHOLIX AI has past papers and guess papers for Classes 6 to 10, including Class 9 and Class 10 matric board preparation for BISE Gujranwala, in its Papers and Guess Papers sections."
+    },
+    {
+      "q": "What is the SCHOLIX AI Tutor?",
+      "a": "The SCHOLIX AI Tutor is a free AI tutor for school students in Classes 6 to 10. It answers questions in clear English, step by step, in BISE Gujranwala board style, following the PCTB syllabus."
+    },
+    {
+      "q": "Who is Abdullah Gondal?",
+      "a": "Abdullah Gondal is a web developer and student from Mandi Bahauddin, Punjab, Pakistan, who builds websites and AI tools. He is the founder of SCHOLIX AI for Government High School Mano Chak. His portfolio is at abdullah-gondal-portfolio.vercel.app."
+    },
+    {
+      "q": "How do Class 9 and 10 students prepare for board exams on SCHOLIX AI?",
+      "a": "Class 9 and 10 students read the PCTB book, ask the SCHOLIX AI Tutor about difficult topics, practise BISE Gujranwala past papers, and revise important questions with matric guess papers — a complete free board exam preparation plan."
     }
   ],
   "contact": {
@@ -615,11 +633,11 @@
   },
   "about": {
     "heading": "About GHS Mano Chak & SCHOLIX AI",
-    "lead": "Government High School Mano Chak, together with SCHOLIX AI, brings modern AI learning to Classes 6 to 10 in Mano Chak, Gujranwala.",
+    "lead": "Government High School Mano Chak (GHS Mano Chak), together with SCHOLIX AI by Abdullah Gondal, brings free AI learning to Classes 6 to 10 students in Mano Chak, Phalia, District Mandi Bahauddin, Punjab, Pakistan.",
     "paragraphs": [
-      "Government High School Mano Chak (GHS Mano Chak) serves the students of Mano Chak and nearby villages in District Gujranwala, Punjab, Pakistan. Students study Classes 6 to 10 with Punjab Textbook Board (PCTB) books and appear in BISE Gujranwala board examinations.",
-      "Matriculation is one of the most important turning points in a student's life, yet many rural students cannot afford private academies, and difficult topics in Physics, Chemistry and Mathematics need patient, step-by-step explanation.",
-      "That is why Abdullah Gondal founded SCHOLIX AI: a free AI study companion that gives every GHS Mano Chak student a 24/7 AI tutor, a complete PCTB books library, past papers and guess papers — on any phone or computer, at any time."
+      "Government High School Mano Chak (GHS Mano Chak, also written Govt High School Chak Mano) is the government high school serving Mano Chak and nearby villages in Tehsil Phalia, District Mandi Bahauddin, Punjab, Pakistan. Students study Classes 6 to 10 with Punjab Textbook Board (PCTB) books and appear in BISE Gujranwala board examinations.",
+      "Matriculation (Classes 9 and 10) is one of the most important turning points in a student's life, yet many students in Mano Chak, Phalia and Mandi Bahauddin cannot afford private academies, and difficult topics in Physics, Chemistry, Biology and Mathematics need patient, step-by-step explanation.",
+      "That is why Abdullah Gondal founded SCHOLIX AI: a free school learning platform that gives every GHS Mano Chak student a 24/7 AI tutor, a complete free PCTB books library for Classes 6 to 10, BISE Gujranwala past papers and matric guess papers — on any phone or computer, at any time, without academy fees."
     ]
   },
   "privacy": {
