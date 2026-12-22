@@ -16,26 +16,30 @@ function schema(c, base, pagePath, extra) {
   const graph = [
     {
       '@type': 'WebSite', '@id': base + '/#website', url: base + '/', name: c.site.name,
-      alternateName: ['SCHOLIX AI GHS Mano Chak', 'Government High School Mano Chak'],
+      alternateName: ['SCHOLIX AI GHS', 'Scholix AI Mano Chak', 'SCHOLIX AI by Abdullah Gondal', 'SCHOLIX AI GHS Mano Chak', 'GHS Mano Chak', 'Government High School Mano Chak', 'Govt High School Chak Mano'],
+      sameAs: [c.founder.portfolioUrl],
+      about: { '@id': base + '/#school' },
       description: c.site.description, inLanguage: 'en',
       publisher: { '@id': base + '/#school' },
       creator: { '@id': base + '/#founder' }
     },
     {
       '@type': 'EducationalOrganization', '@id': base + '/#school',
-      name: c.school.name, alternateName: ['GHS Mano Chak', 'Govt High School Mano Chak', 'SCHOLIX AI'],
+      name: c.school.name, alternateName: ['GHS Mano Chak', 'Govt High School Mano Chak', 'Government High School Chak Mano', 'Govt High School Chak Mano', 'Mano Chak School', 'SCHOLIX AI GHS Mano Chak'],
       url: base + '/', description: c.site.description,
-      address: { '@type': 'PostalAddress', addressLocality: 'Mano Chak', addressRegion: 'Punjab', addressCountry: 'PK' },
+      address: { '@type': 'PostalAddress', addressLocality: 'Mano Chak, Phalia', addressRegion: 'Punjab', addressCountry: 'PK' },
+      areaServed: ['Mano Chak', 'Phalia', 'Mandi Bahauddin', 'Punjab', 'Pakistan'],
       founder: { '@id': base + '/#founder' },
       email: c.contact.email, telephone: c.contact.phoneDisplay
     },
     {
       '@type': 'Person', '@id': base + '/#founder', name: c.founder.name,
       jobTitle: 'Founder of SCHOLIX AI, Web Developer and Student',
-      description: c.founder.bio, url: c.founder.portfolioUrl,
+      description: c.founder.bio, url: c.founder.portfolioUrl, sameAs: [c.founder.portfolioUrl],
+      alternateName: ['Abdullah Gondal Founder of SCHOLIX AI', 'Abdullah Gondal Web Developer Mandi Bahauddin'],
       email: c.founder.email, telephone: c.founder.phoneDisplay,
       address: { '@type': 'PostalAddress', addressLocality: 'Mandi Bahauddin', addressRegion: 'Punjab', addressCountry: 'PK' },
-      knowsAbout: ['Web Development', 'Artificial Intelligence', 'SCHOLIX AI', 'GHS Mano Chak', 'BISE Gujranwala', 'PCTB Books']
+      knowsAbout: ['Web Development', 'Artificial Intelligence', 'SCHOLIX AI', 'GHS Mano Chak', 'Government High School Mano Chak', 'BISE Gujranwala', 'PCTB Books', 'AI Tutor for Students', 'School Learning Platform Pakistan']
     },
     {
       '@type': 'FAQPage', '@id': base + pagePath + '#faq',
@@ -58,13 +62,14 @@ function layout(c, base, opts) {
     '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
     '<title>' + esc(title) + '</title>\n' +
     '<meta name="description" content="' + esc(desc) + '">\n' +
-    '<meta name="keywords" content="' + esc(c.site.keywords) + '">\n' +
+    '<meta name="keywords" content="' + esc(opts.keywords || c.site.keywords) + '">\n' +
+    '<meta name="geo.region" content="PK-PB"><meta name="geo.placename" content="Mano Chak, Phalia, Mandi Bahauddin, Punjab, Pakistan">\n' +
     '<meta name="author" content="' + esc(c.founder.name) + '">\n' +
     '<meta name="robots" content="index, follow, max-image-preview:large">\n' + verify + '\n' +
     '<link rel="canonical" href="' + esc(url) + '">\n' +
     '<meta property="og:type" content="website">\n<meta property="og:site_name" content="' + esc(c.site.name) + '">\n' +
     '<meta property="og:title" content="' + esc(title) + '">\n<meta property="og:description" content="' + esc(desc) + '">\n' +
-    '<meta property="og:url" content="' + esc(url) + '">\n' +
+    '<meta property="og:url" content="' + esc(url) + '">\n<meta property="og:locale" content="en_PK">\n' +
     '<meta name="twitter:card" content="summary">\n<meta name="twitter:title" content="' + esc(title) + '">\n' +
     '<meta name="twitter:description" content="' + esc(desc) + '">\n' +
     '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
@@ -180,8 +185,16 @@ function homePage(c, base) {
     founderCard(c) +
     (posts.length ? '<section class="home-section"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Blog &amp; Notices</span><h2>Latest from SCHOLIX AI</h2></div><a class="btn btn-outline" href="/blog">All posts →</a></div>' +
       '<div class="grid grid-3">' + posts.map(postCard).join('') + '</div></div></section>' : '') +
+    '<section class="home-section"><div class="wrap"><div class="section-head"><div>' +
+    '<span class="eyebrow">Free learning for Mano Chak students</span>' +
+    '<h2>SCHOLIX AI by Abdullah Gondal — the GHS Mano Chak learning platform</h2></div></div>' +
+    '<p class="lead">SCHOLIX AI is the free school learning platform of Government High School Mano Chak (GHS Mano Chak / Govt High School Chak Mano), Mano Chak, Tehsil Phalia, District Mandi Bahauddin, Punjab, Pakistan. Founded by Abdullah Gondal, it helps Classes 6 to 10 students study with a free AI tutor, free PCTB textbooks, BISE Gujranwala past papers and matric guess papers.</p>' +
+    '<p>Class 9 and Class 10 students can prepare for BISE Gujranwala board exams step by step: read the Punjab Textbook Board book, ask the AI tutor about difficult topics, practise past papers, and revise with guess papers. Classes 6, 7 and 8 students get the same free books library and AI study help for every subject.</p>' +
+    '<p><a class="text-link" href="/books">Free PCTB books Classes 6-10 →</a> &nbsp; <a class="text-link" href="/papers">BISE Gujranwala past papers →</a> &nbsp; <a class="text-link" href="/guess-papers">Matric guess papers →</a> &nbsp; <a class="text-link" href="/ai-tutor">Free AI tutor for students →</a></p>' +
+    '</div></section>' +
     faqSection(c);
-  return layout(c, base, { path: '/', active: 'home', body });
+  return layout(c, base, { path: '/', active: 'home', body,
+    title: c.site.title, description: c.site.description });
 }
 function postCard(p) {
   return '<article class="card"><span class="badge">' + esc(p.date) + '</span><h3><a href="/blog/' + esc(p.slug) + '">' + esc(p.title) + '</a></h3><p class="meta">' + esc(p.excerpt) + '</p><a class="text-link" href="/blog/' + esc(p.slug) + '">Read more →</a></article>';
@@ -198,7 +211,8 @@ function aboutPage(c, base) {
     '</div></section>' + founderCard(c) + faqSection(c);
   return layout(c, base, {
     path: '/about', active: 'about',
-    title: 'About GHS Mano Chak & SCHOLIX AI | Government High School Mano Chak',
+    title: 'About GHS Mano Chak — Government High School Mano Chak | SCHOLIX AI by Abdullah Gondal',
+    keywords: 'GHS Mano Chak, Government High School Mano Chak, Govt High School Chak Mano, Mano Chak school, Phalia, Mandi Bahauddin, SCHOLIX AI founder Abdullah Gondal, BISE Gujranwala',
     description: 'About Government High School Mano Chak (GHS Mano Chak) and SCHOLIX AI, the free AI learning platform founded by Abdullah Gondal for Classes 6 to 10, BISE Gujranwala.',
     body
   });
@@ -219,7 +233,8 @@ function tutorPage(c, base) {
     '</div></div></div></section>';
   return layout(c, base, {
     path: '/ai-tutor', active: 'tutor',
-    title: 'SCHOLIX AI Tutor | GHS Mano Chak — Free AI Tutor for Classes 6-10',
+    title: 'Free AI Tutor for Students Classes 6-10 | SCHOLIX AI GHS Mano Chak',
+    keywords: 'AI tutor for students, free AI tutor Pakistan, SCHOLIX AI Tutor, class 9 AI tutor, class 10 AI tutor, BISE Gujranwala board style answers, PCTB syllabus help, GHS Mano Chak',
     description: 'Ask the SCHOLIX AI Tutor any Class 6 to 10 question and get clear, step-by-step English answers in BISE Gujranwala board style. Free for Government High School Mano Chak students.',
     body
   });
@@ -235,8 +250,9 @@ function booksPage(c, base) {
     '</div></section>';
   return layout(c, base, {
     path: '/books', active: 'books',
-    title: 'Class 6-10 Books Library — PCTB Textbooks | SCHOLIX AI GHS Mano Chak',
-    description: 'Free PCTB textbooks for Classes 6, 7, 8, 9 and 10 for Government High School Mano Chak (GHS Mano Chak) students, organized by class and subject.',
+    title: 'Free PCTB Books Class 6-10 — Punjab Textbooks | SCHOLIX AI GHS Mano Chak',
+    keywords: 'PCTB books, free PCTB books class 6, class 7 books, class 8 books, class 9 books, class 10 books, free textbooks Punjab, Punjab Textbook Board, GHS Mano Chak books library',
+    description: 'Read free PCTB textbooks online for Classes 6, 7, 8, 9 and 10 — Punjab Textbook Board books organized by class and subject for Government High School Mano Chak (GHS Mano Chak) students in Mano Chak, Phalia, Mandi Bahauddin.',
     body
   });
 }
@@ -256,8 +272,9 @@ function papersPage(c, base, kind) {
     '</div></section>';
   return layout(c, base, {
     path: isGuess ? '/guess-papers' : '/papers', active: isGuess ? 'guess' : 'papers',
-    title: name + ' Class 6-10 | SCHOLIX AI — GHS Mano Chak BISE Gujranwala',
-    description: name + ' for Classes 6 to 10 for Government High School Mano Chak (GHS Mano Chak) students preparing for BISE Gujranwala board exams.',
+    title: (isGuess ? 'Matric Guess Papers Class 9-10 BISE Gujranwala' : 'BISE Gujranwala Past Papers Class 6-10') + ' | SCHOLIX AI GHS Mano Chak',
+    keywords: isGuess ? 'matric guess papers, class 10 guess paper, class 9 guess paper, BISE Gujranwala guess papers, board exam revision, GHS Mano Chak' : 'past papers BISE Gujranwala, class 10 past papers, class 9 past papers, board papers, school papers Mano Chak, GHS Mano Chak papers',
+    description: name + ' for Classes 6 to 10 for Government High School Mano Chak (GHS Mano Chak) students in Mano Chak, Phalia, Mandi Bahauddin preparing for BISE Gujranwala board exams. Free board exam preparation by SCHOLIX AI, founded by Abdullah Gondal.',
     body
   });
 }
@@ -269,7 +286,8 @@ function blogPage(c, base) {
     '<div class="grid grid-3">' + (c.posts || []).map(postCard).join('') + '</div></div></section>';
   return layout(c, base, {
     path: '/blog', active: 'blog',
-    title: 'Blog & Notices | SCHOLIX AI — GHS Mano Chak',
+    title: 'GHS Mano Chak Blog, Notices & Study Guides | SCHOLIX AI',
+    keywords: 'GHS Mano Chak notices, Government High School Mano Chak blog, BISE Gujranwala study guides, class 9 notes, class 10 notes, board exam preparation, SCHOLIX AI blog',
     description: 'SCHOLIX AI blog: notices and study guides for Government High School Mano Chak (GHS Mano Chak) Classes 6 to 10 students.',
     body
   });
@@ -310,7 +328,8 @@ function contactPage(c, base) {
     '</div></div></section>';
   return layout(c, base, {
     path: '/contact', active: 'contact',
-    title: 'Contact GHS Mano Chak — Support & Helpdesk | SCHOLIX AI',
+    title: 'Contact GHS Mano Chak & SCHOLIX AI — Abdullah Gondal Support',
+    keywords: 'contact GHS Mano Chak, Government High School Mano Chak contact, SCHOLIX AI support, Abdullah Gondal WhatsApp, Mano Chak school helpdesk',
     description: 'Contact Government High School Mano Chak (GHS Mano Chak) and SCHOLIX AI support. Founder Abdullah Gondal, WhatsApp ' + c.contact.phoneDisplay + '.',
     body
   });
