@@ -1,0 +1,633 @@
+{
+  "site": {
+    "name": "SCHOLIX AI",
+    "title": "SCHOLIX AI | GHS Mano Chak — Government High School Mano Chak, Classes 6-10",
+    "description": "SCHOLIX AI is the free AI study companion for Government High School Mano Chak (GHS Mano Chak), founded by Abdullah Gondal. PCTB books for Classes 6 to 10, past papers, guess papers and a 24/7 AI tutor for BISE Gujranwala students.",
+    "keywords": "SCHOLIX AI, GHS Mano Chak, Government High School Mano Chak, Mano Chak school, BISE Gujranwala, PCTB books, Class 10 guess paper, Class 9 guess paper, past papers, AI tutor Pakistan, Abdullah Gondal",
+    "url": ""
+  },
+  "school": {
+    "name": "Government High School Mano Chak",
+    "short": "GHS Mano Chak",
+    "board": "BISE Gujranwala",
+    "classes": "Classes 6-10",
+    "address": "Mano Chak, District Gujranwala, Punjab, Pakistan",
+    "area": "Mano Chak, Gujranwala, Punjab, Pakistan"
+  },
+  "founder": {
+    "name": "Abdullah Gondal",
+    "role": "Founder of SCHOLIX AI",
+    "bio": "Abdullah Gondal is a web developer and student from Mandi Bahauddin, Punjab, Pakistan. He founded SCHOLIX AI so that students of Government High School Mano Chak (GHS Mano Chak) can learn with a free AI tutor, PCTB books, past papers and guess papers — without expensive academy fees.",
+    "portfolioUrl": "https://abdullah-gondal-portfolio.vercel.app/",
+    "email": "bhaiabdullahgondal@gmail.com",
+    "phoneDisplay": "+92 370 6391618",
+    "whatsapp": "923706391618"
+  },
+  "hero": {
+    "eyebrow": "AI Study Companion • GHS Mano Chak",
+    "heading": "Your AI study companion for Classes 6–10",
+    "lead": "Ask a question, speak it in English, or capture a page from your book. SCHOLIX AI gives clear, step-by-step answers with PCTB books and board-focused preparation for Government High School Mano Chak students."
+  },
+  "features": [
+    {
+      "icon": "🤖",
+      "title": "AI Tutor",
+      "text": "Ask any Class 6 to 10 question and get a clear English answer in board style: key idea, steps, and final answer.",
+      "link": "/ai-tutor",
+      "label": "Ask SCHOLIX AI"
+    },
+    {
+      "icon": "📖",
+      "title": "PCTB Books Library",
+      "text": "Complete PCTB textbooks for Classes 6 to 10, organized by class and subject.",
+      "link": "/books",
+      "label": "Browse books"
+    },
+    {
+      "icon": "📄",
+      "title": "Past Papers",
+      "text": "Board and school papers for focused practice, organized by class and subject.",
+      "link": "/papers",
+      "label": "Open Papers"
+    },
+    {
+      "icon": "🎯",
+      "title": "Guess Papers",
+      "text": "Guess papers for focused board revision before your exams.",
+      "link": "/guess-papers",
+      "label": "Open Guess Papers"
+    },
+    {
+      "icon": "🎓",
+      "title": "Made for GHS Mano Chak",
+      "text": "Built for the students of Government High School Mano Chak, BISE Gujranwala — free for every student.",
+      "link": "/about",
+      "label": "About the school"
+    },
+    {
+      "icon": "👨‍💻",
+      "title": "Founded by Abdullah Gondal",
+      "text": "SCHOLIX AI was founded and built by Abdullah Gondal, a web developer and student who builds with AI.",
+      "link": "/about#founder",
+      "label": "Meet the founder"
+    }
+  ],
+  "books": [
+    {
+      "classLevel": 6,
+      "subject": "Quran",
+      "title": "Tarjuma-tul-Quran-ul-Majeed",
+      "description": "Quran study with translation and commentary.",
+      "emoji": "📖",
+      "pdfUrl": "https://drive.google.com/file/d/1U-E0-_l_ERWaoomo0KRM3xXRbMNIKheE/view"
+    },
+    {
+      "classLevel": 6,
+      "subject": "Islamiat",
+      "title": "Islamiat",
+      "description": "Seerat, worship and Islamic teachings.",
+      "emoji": "🕌",
+      "pdfUrl": "https://drive.google.com/file/d/1sce17Q3P-dyNorHZpSdOTfST5-OMPHce/view"
+    },
+    {
+      "classLevel": 6,
+      "subject": "Urdu",
+      "title": "Urdu",
+      "description": "Literature, grammar and essay writing.",
+      "emoji": "📝",
+      "pdfUrl": "https://drive.google.com/file/d/1fjKTF0VJ9rGwEwrb1iYMZkuYxu4RmsdA/view"
+    },
+    {
+      "classLevel": 6,
+      "subject": "English",
+      "title": "English",
+      "description": "Reading, grammar and writing skills.",
+      "emoji": "🔤",
+      "pdfUrl": "https://drive.google.com/file/d/1J2WmRQ8acfiz3ZMCoWGisyE9qwnfclKY/view"
+    },
+    {
+      "classLevel": 6,
+      "subject": "Mathematics",
+      "title": "Mathematics",
+      "description": "Numbers, geometry and everyday mathematics.",
+      "emoji": "📐",
+      "pdfUrl": "https://drive.google.com/file/d/1mrKk0eG9rXxnQn2NJ2Sh_nH1U5wj2W1i/view"
+    },
+    {
+      "classLevel": 6,
+      "subject": "General Science",
+      "title": "General Science",
+      "description": "Living things, matter and energy basics.",
+      "emoji": "🔬",
+      "pdfUrl": "https://drive.google.com/file/d/1DBdylHYJf82704FwDsr3MpQNEy1h5U-k/view"
+    },
+    {
+      "classLevel": 6,
+      "subject": "Computer Science",
+      "title": "Computer Science",
+      "description": "Computer basics and safe internet use.",
+      "emoji": "💻",
+      "pdfUrl": "https://drive.google.com/file/d/1iZWa6KY50JzkMd5I8xiiEy-64v0c7QiZ/view"
+    },
+    {
+      "classLevel": 6,
+      "subject": "Geography",
+      "title": "Geography",
+      "description": "Geography of Pakistan and the world.",
+      "emoji": "🌍",
+      "pdfUrl": "https://drive.google.com/file/d/1OyJ19YeWpIFt6zjhTrLopJdtZVp2Wd0C/view"
+    },
+    {
+      "classLevel": 6,
+      "subject": "History",
+      "title": "History",
+      "description": "Muslim history and the story of Pakistan.",
+      "emoji": "🏛️",
+      "pdfUrl": "https://drive.google.com/file/d/1VhVINAr69UPAtnh3h7Ddt_KoHAidCY_4/view"
+    },
+    {
+      "classLevel": 6,
+      "subject": "Art & Drawing",
+      "title": "Art & Drawing",
+      "description": "Drawing and colour practice.",
+      "emoji": "🎨",
+      "pdfUrl": "https://drive.google.com/file/d/1UNoKKjJj3XxDIzypldyBrcIndgE9AfaS/view"
+    },
+    {
+      "classLevel": 6,
+      "subject": "Home Economics",
+      "title": "Home Economics",
+      "description": "Home and family care.",
+      "emoji": "🏠",
+      "pdfUrl": "https://drive.google.com/file/d/1Q9xJqkTZ83DPPHa710KExHZWENebCtDC/view"
+    },
+    {
+      "classLevel": 7,
+      "subject": "Quran",
+      "title": "Tarjuma-tul-Quran-ul-Majeed",
+      "description": "Quran study with translation and commentary.",
+      "emoji": "📖",
+      "pdfUrl": "https://drive.google.com/file/d/123L_ClDHd6uH9Sw-83rkAIoGhuEQNomZ/view"
+    },
+    {
+      "classLevel": 7,
+      "subject": "Islamiat",
+      "title": "Islamiat",
+      "description": "Seerat, worship and Islamic teachings.",
+      "emoji": "🕌",
+      "pdfUrl": "https://drive.google.com/file/d/1g5mgMgPAcCUB-70JoGNbKk-Vu4cYjteC/view"
+    },
+    {
+      "classLevel": 7,
+      "subject": "Urdu",
+      "title": "Urdu",
+      "description": "Literature, grammar and essay writing.",
+      "emoji": "📝",
+      "pdfUrl": "https://drive.google.com/file/d/1uqgeKN-J11LdgkNeCiJunDcXMTRirt8a/view"
+    },
+    {
+      "classLevel": 7,
+      "subject": "English",
+      "title": "English",
+      "description": "Reading, grammar and writing skills.",
+      "emoji": "🔤",
+      "pdfUrl": "https://drive.google.com/file/d/1EyfyU6OAE61w2RqAQQSRx_hbvVaIm9ew/view"
+    },
+    {
+      "classLevel": 7,
+      "subject": "Mathematics",
+      "title": "Mathematics",
+      "description": "Algebra, geometry and measurement.",
+      "emoji": "📐",
+      "pdfUrl": "https://drive.google.com/file/d/1aIKToDIBjBgS_8A2Thmbm46srz4r338i/view"
+    },
+    {
+      "classLevel": 7,
+      "subject": "General Science",
+      "title": "General Science",
+      "description": "Cells, forces and the environment.",
+      "emoji": "🔬",
+      "pdfUrl": "https://drive.google.com/file/d/14r9bFkXbR_lBGma5m2Bh20Mm7vhWmMpW/view"
+    },
+    {
+      "classLevel": 7,
+      "subject": "Computer Science",
+      "title": "Computer Science",
+      "description": "Software, hardware and problem solving.",
+      "emoji": "💻",
+      "pdfUrl": "https://drive.google.com/file/d/1LgxaMdjj-BiC-MEkQfSXBVXD7x4c9dy9/view"
+    },
+    {
+      "classLevel": 7,
+      "subject": "Geography",
+      "title": "Geography",
+      "description": "Earth, weather and resources.",
+      "emoji": "🌍",
+      "pdfUrl": "https://drive.google.com/file/d/1jcC0QyYAg_j0s_95ukvs-w9-eyLV9qQZ/view"
+    },
+    {
+      "classLevel": 7,
+      "subject": "History",
+      "title": "History",
+      "description": "Muslim history and the story of Pakistan.",
+      "emoji": "🏛️",
+      "pdfUrl": "https://drive.google.com/file/d/17ByBOJMShn8Mps2dOSMy5t2u7oTseZ59/view"
+    },
+    {
+      "classLevel": 7,
+      "subject": "Art & Drawing",
+      "title": "Art & Drawing",
+      "description": "Drawing and colour practice.",
+      "emoji": "🎨",
+      "pdfUrl": "https://drive.google.com/file/d/1Oar7_KC6r5UHwMkYV-e5GR6yZRVbhr0k/view"
+    },
+    {
+      "classLevel": 7,
+      "subject": "Home Economics",
+      "title": "Home Economics",
+      "description": "Home and family care.",
+      "emoji": "🏠",
+      "pdfUrl": "https://drive.google.com/file/d/1GKPcqeq_ZTI-HLGyyF-hcr8XFl0tH4zc/view"
+    },
+    {
+      "classLevel": 8,
+      "subject": "Quran",
+      "title": "Tarjuma-tul-Quran-ul-Majeed",
+      "description": "Quran study with translation and commentary.",
+      "emoji": "📖",
+      "pdfUrl": "https://drive.google.com/file/d/1Gs2TIBIS5TumiHy1WlCm6yDYFyQnGSeH/view"
+    },
+    {
+      "classLevel": 8,
+      "subject": "Islamiat",
+      "title": "Islamiat",
+      "description": "Seerat, worship and Islamic teachings.",
+      "emoji": "🕌",
+      "pdfUrl": "https://drive.google.com/file/d/1wSqIrXtfu0qjaMKlRdMnQ3eOKG3kF-jC/view"
+    },
+    {
+      "classLevel": 8,
+      "subject": "Urdu",
+      "title": "Urdu",
+      "description": "Literature, grammar and essay writing.",
+      "emoji": "📝",
+      "pdfUrl": "https://drive.google.com/file/d/1b_tMiA-YJ3ujhvrQQVJ43MGR3MlQykZh/view"
+    },
+    {
+      "classLevel": 8,
+      "subject": "English",
+      "title": "English",
+      "description": "Reading, grammar and writing skills.",
+      "emoji": "🔤",
+      "pdfUrl": "https://drive.google.com/file/d/1VjslGe1d421x--q0gxAn2l4tYx3zAKF3/view"
+    },
+    {
+      "classLevel": 8,
+      "subject": "Mathematics",
+      "title": "Mathematics",
+      "description": "Algebra, geometry and basic statistics.",
+      "emoji": "📐",
+      "pdfUrl": "https://drive.google.com/file/d/1nu_CRaFBMu2C5mgJd7Y-ekzOVITP-9rq/view"
+    },
+    {
+      "classLevel": 8,
+      "subject": "General Science",
+      "title": "General Science",
+      "description": "Foundations of biology, chemistry and physics.",
+      "emoji": "🔬",
+      "pdfUrl": "https://drive.google.com/file/d/14fpAa9TGsayEuMYuwY9gaRU9c_PKky_s/view"
+    },
+    {
+      "classLevel": 8,
+      "subject": "Computer Science",
+      "title": "Computer Science",
+      "description": "Programming basics and digital skills.",
+      "emoji": "💻",
+      "pdfUrl": "https://drive.google.com/file/d/1HcurSgdPnqAIuyVzzoKCDk_rGV-t5LsM/view"
+    },
+    {
+      "classLevel": 8,
+      "subject": "Geography",
+      "title": "Geography",
+      "description": "Geography of Pakistan and the world.",
+      "emoji": "🌍",
+      "pdfUrl": "https://drive.google.com/file/d/1aMxVwR0tg25ZzUKF17yGYJ6WIqLlh2X1/view"
+    },
+    {
+      "classLevel": 8,
+      "subject": "History",
+      "title": "History",
+      "description": "Muslim history and the story of Pakistan.",
+      "emoji": "🏛️",
+      "pdfUrl": "https://drive.google.com/file/d/1hRe3ZTRWQrMEcnWWPJtopp-u5intUob2/view"
+    },
+    {
+      "classLevel": 8,
+      "subject": "Art & Drawing",
+      "title": "Art & Drawing",
+      "description": "Drawing and colour practice.",
+      "emoji": "🎨",
+      "pdfUrl": "https://drive.google.com/file/d/1P7A3MzWR4r6SKPrQMGaDzXtkgI3Th_di/view"
+    },
+    {
+      "classLevel": 8,
+      "subject": "Home Economics",
+      "title": "Home Economics",
+      "description": "Home and family care.",
+      "emoji": "🏠",
+      "pdfUrl": "https://drive.google.com/file/d/1MJaRDwgBkdC6-ADZAh1-wc72PeNR8TLj/view"
+    },
+    {
+      "classLevel": 9,
+      "subject": "Quran",
+      "title": "Tarjuma-tul-Quran-ul-Majeed",
+      "description": "Quran study with translation and commentary.",
+      "emoji": "📖",
+      "pdfUrl": "https://drive.google.com/file/d/157EhLaNBr6h1XNrF6k2mflsdui9RfYaU/view"
+    },
+    {
+      "classLevel": 9,
+      "subject": "Islamiat",
+      "title": "Islamiat",
+      "description": "Seerat, worship and Islamic teachings.",
+      "emoji": "🕌",
+      "pdfUrl": "https://drive.google.com/file/d/1kiaCqhXsXuuZ7HAAuXYfjl4_WaBf-ARS/view"
+    },
+    {
+      "classLevel": 9,
+      "subject": "Urdu",
+      "title": "Urdu",
+      "description": "Literature, grammar and essay writing.",
+      "emoji": "📝",
+      "pdfUrl": "https://drive.google.com/file/d/1anDiX4MZVNmMOzwrwLS7AV0qm5gxO5RF/view"
+    },
+    {
+      "classLevel": 9,
+      "subject": "English",
+      "title": "English",
+      "description": "Prose, poetry, grammar and translation.",
+      "emoji": "🔤",
+      "pdfUrl": "https://drive.google.com/file/d/1mWBO-wzXqv0Oq9oazcjM-Y16EqmPqBtj/view"
+    },
+    {
+      "classLevel": 9,
+      "subject": "Mathematics",
+      "title": "Mathematics",
+      "description": "Algebra, geometry and trigonometry.",
+      "emoji": "📐",
+      "pdfUrl": "https://drive.google.com/file/d/1IHxM96F221JY3uL4jEIRWQ8NxskXyilF/view"
+    },
+    {
+      "classLevel": 9,
+      "subject": "Physics",
+      "title": "Physics",
+      "description": "Motion, forces, light and electricity.",
+      "emoji": "⚡",
+      "pdfUrl": "https://drive.google.com/file/d/14TEL4poDp5vvAP7JZ3dYXJ4U_9fPexm3/view"
+    },
+    {
+      "classLevel": 9,
+      "subject": "Chemistry",
+      "title": "Chemistry",
+      "description": "Atoms, the periodic table and chemical reactions.",
+      "emoji": "🧪",
+      "pdfUrl": "https://drive.google.com/file/d/1OY1Unpm8VkLCGQfbLFrE8wLn3fzXmZpc/view"
+    },
+    {
+      "classLevel": 9,
+      "subject": "Biology",
+      "title": "Biology",
+      "description": "Cells, body systems and the environment.",
+      "emoji": "🧬",
+      "pdfUrl": "https://drive.google.com/file/d/1rH5qC3FM12nPcH1zIVbm25tMKWxMv-3P/view"
+    },
+    {
+      "classLevel": 9,
+      "subject": "Computer Science",
+      "title": "Computer Science",
+      "description": "Programming, data types and problem solving.",
+      "emoji": "💻",
+      "pdfUrl": "https://drive.google.com/file/d/1K9AWmNIjYFUNWE_F8JkELmlEkZO9Ms85/view"
+    },
+    {
+      "classLevel": 9,
+      "subject": "General Mathematics",
+      "title": "General Mathematics",
+      "description": "Mathematics for the Arts group.",
+      "emoji": "➗",
+      "pdfUrl": "https://drive.google.com/file/d/1NYkK6KoP96kJWpDX9YwhGLr8eaYof9T_/view"
+    },
+    {
+      "classLevel": 9,
+      "subject": "General Science",
+      "title": "General Science",
+      "description": "General science for the Arts group (combined Class 9-10 book).",
+      "emoji": "🌱",
+      "pdfUrl": "https://drive.google.com/file/d/1JpqDG39mhcFxq0cx1pRfx3_lLR6xwsLs/view"
+    },
+    {
+      "classLevel": 10,
+      "subject": "Quran",
+      "title": "Tarjuma-tul-Quran-ul-Majeed",
+      "description": "Quran study with translation and commentary.",
+      "emoji": "📖",
+      "pdfUrl": ""
+    },
+    {
+      "classLevel": 10,
+      "subject": "Islamiat",
+      "title": "Islamiat",
+      "description": "Seerat, worship and Islamic teachings.",
+      "emoji": "🕌",
+      "pdfUrl": ""
+    },
+    {
+      "classLevel": 10,
+      "subject": "Urdu",
+      "title": "Urdu",
+      "description": "Literature, grammar and essay writing.",
+      "emoji": "📝",
+      "pdfUrl": ""
+    },
+    {
+      "classLevel": 10,
+      "subject": "English",
+      "title": "English",
+      "description": "Prose, poetry, grammar and translation.",
+      "emoji": "🔤",
+      "pdfUrl": ""
+    },
+    {
+      "classLevel": 10,
+      "subject": "Mathematics",
+      "title": "Mathematics",
+      "description": "Algebra, geometry, trigonometry and statistics.",
+      "emoji": "📐",
+      "pdfUrl": ""
+    },
+    {
+      "classLevel": 10,
+      "subject": "Physics",
+      "title": "Physics",
+      "description": "Waves, electricity, magnetism and modern physics.",
+      "emoji": "⚡",
+      "pdfUrl": ""
+    },
+    {
+      "classLevel": 10,
+      "subject": "Chemistry",
+      "title": "Chemistry",
+      "description": "Organic chemistry, acids, bases and salts.",
+      "emoji": "🧪",
+      "pdfUrl": ""
+    },
+    {
+      "classLevel": 10,
+      "subject": "Biology",
+      "title": "Biology",
+      "description": "Genetics, ecology and biotechnology.",
+      "emoji": "🧬",
+      "pdfUrl": ""
+    },
+    {
+      "classLevel": 10,
+      "subject": "Computer Science",
+      "title": "Computer Science",
+      "description": "Programming, logic and information technology.",
+      "emoji": "💻",
+      "pdfUrl": ""
+    },
+    {
+      "classLevel": 10,
+      "subject": "Pakistan Studies",
+      "title": "Pakistan Studies",
+      "description": "History, geography and civics of Pakistan.",
+      "emoji": "🇵🇰",
+      "pdfUrl": ""
+    },
+    {
+      "classLevel": 10,
+      "subject": "General Mathematics",
+      "title": "General Mathematics",
+      "description": "Mathematics for the Arts group.",
+      "emoji": "➗",
+      "pdfUrl": ""
+    },
+    {
+      "classLevel": 10,
+      "subject": "General Science",
+      "title": "General Science",
+      "description": "General science for the Arts group.",
+      "emoji": "🌱",
+      "pdfUrl": ""
+    },
+    {
+      "classLevel": 10,
+      "subject": "Home Economics",
+      "title": "Home Economics",
+      "description": "Home management, food and nutrition.",
+      "emoji": "🏠",
+      "pdfUrl": ""
+    },
+    {
+      "classLevel": 10,
+      "subject": "Art & Drawing",
+      "title": "Art & Drawing",
+      "description": "Drawing, design and colour practice.",
+      "emoji": "🎨",
+      "pdfUrl": ""
+    }
+  ],
+  "papers": [
+    {
+      "classLevel": 7,
+      "subject": "Mathematics",
+      "title": "Class 7 Mathematics — Mid-Term SBA Paper with Answer Key",
+      "year": "2026-27",
+      "type": "School Paper",
+      "description": "Mid-Term School-Based Assessment (SBA) 2026-27, Grade 7 Mathematics paper with answer key.",
+      "fileUrl": "/files/class-7-maths-sba-paper.pdf"
+    }
+  ],
+  "guessPapers": [],
+  "posts": [
+    {
+      "slug": "scholix-ai-launched-for-ghs-mano-chak",
+      "title": "SCHOLIX AI Launched for GHS Mano Chak Students",
+      "date": "2026-12-22",
+      "excerpt": "SCHOLIX AI, founded by Abdullah Gondal, brings a free AI tutor, PCTB books, past papers and guess papers to Government High School Mano Chak.",
+      "body": "SCHOLIX AI is now live for the students of Government High School Mano Chak (GHS Mano Chak).\n\nFounded by Abdullah Gondal, SCHOLIX AI gives Classes 6 to 10 students a free 24/7 AI tutor, a complete PCTB books library, past papers and guess papers — all aligned with the BISE Gujranwala board pattern.\n\nStudents can ask questions in English, read their textbooks online, and prepare for board exams step by step, without expensive academy fees."
+    },
+    {
+      "slug": "how-to-prepare-for-bise-gujranwala-board-exams",
+      "title": "How to Prepare for BISE Gujranwala Board Exams with SCHOLIX AI",
+      "date": "2026-12-22",
+      "excerpt": "A simple study plan for Class 9 and 10 students: read the PCTB book, ask the AI tutor, practise past papers, then revise with guess papers.",
+      "body": "Board preparation works best in four steps.\n\n1. Read the chapter in your PCTB book from the SCHOLIX AI Books Library.\n2. Ask the SCHOLIX AI Tutor about anything you do not understand. It answers in clear English, step by step, in board style.\n3. Practise with past papers under timed conditions.\n4. In the last weeks, revise the most important topics with guess papers.\n\nRepeat this cycle for every subject and your concepts will stay strong until the exam hall."
+    },
+    {
+      "slug": "free-pctb-books-classes-6-to-10",
+      "title": "Free PCTB Books for Classes 6 to 10 at GHS Mano Chak",
+      "date": "2026-12-22",
+      "excerpt": "Every PCTB textbook for Classes 6, 7, 8, 9 and 10 is organized by class and subject in the SCHOLIX AI Books Library.",
+      "body": "The SCHOLIX AI Books Library contains PCTB textbooks for Classes 6 to 10, organized by class and subject.\n\nOpen your class shelf, choose your subject, and read the book online. If a topic is difficult, open the AI Tutor and ask your question — SCHOLIX AI explains it step by step in simple English.\n\nThe library is free for every student of Government High School Mano Chak."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is SCHOLIX AI?",
+      "a": "SCHOLIX AI is a free AI study companion for Classes 6 to 10 students of Government High School Mano Chak (GHS Mano Chak). It provides a 24/7 AI tutor, PCTB books, past papers and guess papers aligned with the BISE Gujranwala board."
+    },
+    {
+      "q": "Who founded SCHOLIX AI?",
+      "a": "SCHOLIX AI was founded by Abdullah Gondal, a web developer and student from Mandi Bahauddin, Punjab, Pakistan, who builds websites and AI tools."
+    },
+    {
+      "q": "Who is the founder of SCHOLIX AI?",
+      "a": "The founder of SCHOLIX AI is Abdullah Gondal. He built SCHOLIX AI for the students of Government High School Mano Chak so they can learn with AI for free."
+    },
+    {
+      "q": "What is GHS Mano Chak?",
+      "a": "GHS Mano Chak is Government High School Mano Chak, a government high school in Mano Chak, District Gujranwala, Punjab, Pakistan. Its students study Classes 6 to 10 under the BISE Gujranwala board."
+    },
+    {
+      "q": "What is Government High School Mano Chak?",
+      "a": "Government High School Mano Chak (GHS Mano Chak) is a public high school in Mano Chak, Gujranwala, Punjab, Pakistan, teaching Classes 6 to 10 with the PCTB curriculum and BISE Gujranwala board exams."
+    },
+    {
+      "q": "Which classes does SCHOLIX AI support?",
+      "a": "SCHOLIX AI supports Classes 6, 7, 8, 9 and 10, including board classes 9 and 10, with PCTB books, papers, guess papers and an AI tutor."
+    },
+    {
+      "q": "Is SCHOLIX AI free?",
+      "a": "Yes. SCHOLIX AI is free for students. The AI tutor, books library, past papers and guess papers can be used without any fee."
+    },
+    {
+      "q": "How can I contact SCHOLIX AI?",
+      "a": "You can contact the founder, Abdullah Gondal, by email at bhaiabdullahgondal@gmail.com or on WhatsApp at +92 370 6391618."
+    }
+  ],
+  "contact": {
+    "email": "bhaiabdullahgondal@gmail.com",
+    "phoneDisplay": "+92 370 6391618",
+    "whatsapp": "923706391618",
+    "hours": "Monday to Saturday, school hours"
+  },
+  "about": {
+    "heading": "About GHS Mano Chak & SCHOLIX AI",
+    "lead": "Government High School Mano Chak, together with SCHOLIX AI, brings modern AI learning to Classes 6 to 10 in Mano Chak, Gujranwala.",
+    "paragraphs": [
+      "Government High School Mano Chak (GHS Mano Chak) serves the students of Mano Chak and nearby villages in District Gujranwala, Punjab, Pakistan. Students study Classes 6 to 10 with Punjab Textbook Board (PCTB) books and appear in BISE Gujranwala board examinations.",
+      "Matriculation is one of the most important turning points in a student's life, yet many rural students cannot afford private academies, and difficult topics in Physics, Chemistry and Mathematics need patient, step-by-step explanation.",
+      "That is why Abdullah Gondal founded SCHOLIX AI: a free AI study companion that gives every GHS Mano Chak student a 24/7 AI tutor, a complete PCTB books library, past papers and guess papers — on any phone or computer, at any time."
+    ]
+  },
+  "privacy": {
+    "paragraphs": [
+      "SCHOLIX AI is a free learning platform for Classes 6 to 10 students of Government High School Mano Chak. This page explains how student information is handled.",
+      "The AI Tutor sends your question to Google's Gemini AI service to generate an answer. Do not type personal information such as your home address, passwords or CNIC number into the tutor.",
+      "This website does not sell student data and does not show advertisements. Basic technical logs may be kept by the hosting provider for security and reliability.",
+      "For privacy questions, contact the founder, Abdullah Gondal, at bhaiabdullahgondal@gmail.com."
+    ]
+  }
+}

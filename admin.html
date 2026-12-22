@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin — SCHOLIX AI</title>
+<style>
+  :root{--navy:#0B2C5C;--deep:#00173B;--gold:#D4A017;--bg:#F0F3FF;--border:#D8E3FB;--muted:#475569;--err:#BA1A1A;--ok:#0B7A45}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:#111C2D}
+  .wrap{max-width:1000px;margin:0 auto;padding:1.2rem}
+  header{background:var(--deep);color:#fff;padding:1rem 0}
+  header .wrap{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+  header h1{font-size:20px;margin:0} header a{color:#FFDFA0}
+  .card{background:#fff;border:1px solid var(--border);border-radius:1rem;padding:1.2rem;margin:1rem 0;box-shadow:0 8px 24px rgba(11,44,92,.07)}
+  label{display:block;font-weight:600;font-size:13px;margin:.8rem 0 .3rem;color:var(--navy)}
+  input,textarea,select{width:100%;padding:.65rem .8rem;border:1px solid #C4C6D0;border-radius:.6rem;font:inherit;font-size:14px}
+  textarea{min-height:80px;resize:vertical}
+  .btn{display:inline-block;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:.65rem 1.3rem;font-weight:700;cursor:pointer;font-size:14px}
+  .btn.gold{background:var(--gold);color:var(--deep)} .btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+  .btn.danger{background:#fff;color:var(--err);border:1px solid var(--err);padding:.4rem .9rem}
+  .btn:disabled{opacity:.55;cursor:wait}
+  .tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:1rem 0 0}
+  .tabs button{border:1px solid var(--border);background:#fff;border-radius:999px;padding:.5rem 1rem;font-weight:600;cursor:pointer}
+  .tabs button.active{background:var(--navy);color:#fff}
+  .item{border:1px solid var(--border);border-radius:.8rem;padding:.9rem;margin:.8rem 0;background:#FBFCFF}
+  .item-head{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+  .item-head b{color:var(--deep)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr}}
+  .msg{padding:.8rem 1rem;border-radius:.7rem;margin:1rem 0;display:none}
+  .msg.ok{display:block;background:#E6F6EE;color:var(--ok)} .msg.err{display:block;background:#FDECEA;color:var(--err)}
+  .hint{color:var(--muted);font-size:13px}
+  #loginBox{max-width:420px;margin:3rem auto}
+  .toolbar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:1rem 0}
+  .spacer{flex:1}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>🎓 SCHOLIX AI — Admin Panel</h1>
+  <span class="spacer"></span>
+  <a href="/" target="_blank" rel="noopener">View website</a>
+  <button class="btn gold" id="logoutBtn" hidden>Log out</button>
+</div></header>
+<div class="wrap">
+  <div class="msg" id="msg"></div>
+
+  <div class="card" id="loginBox">
+    <h2>Admin Login</h2>
+    <p class="hint">Hidden panel for Abdullah Gondal, founder of SCHOLIX AI. Enter the admin password you set in Vercel as <code>ADMIN_PASSWORD</code>.</p>
+    <form id="loginForm">
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <p style="margin-top:1rem"><button class="btn" type="submit" id="loginBtn">Sign in</button></p>
+    </form>
+  </div>
+
+  <div id="panel" hidden>
+    <div class="toolbar">
+      <button class="btn gold" id="saveBtn">💾 Save all changes</button>
+      <button class="btn ghost" id="exportBtn" type="button">Export backup (JSON)</button>
+      <label class="btn ghost" style="margin:0;cursor:pointer">Import backup<input type="file" id="importFile" accept=".json,application/json" hidden></label>
+      <span class="hint">Edit anything below, then press Save.</span>
+    </div>
+    <nav class="tabs" id="tabs"></nav>
+    <div id="tabBody"></div>
+  </div>
+</div>
+<script>
+'use strict';
+var content = null;
+var msg = document.getElementById('msg');
+function showMsg(text, ok) { msg.textContent = text; msg.className = 'msg ' + (ok ? 'ok' : 'err'); window.scrollTo({top:0,behavior:'smooth'}); }
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+// Field definitions: [path, label, type] type: text | area | number
+var SETTINGS_FIELDS = [
+  ['site.name','Website name','text'], ['site.title','Home page title (Google)','text'],
+  ['site.description','Website description (Google)','area'], ['site.keywords','SEO keywords','area'],
+  ['hero.eyebrow','Hero small line','text'], ['hero.heading','Hero heading','text'], ['hero.lead','Hero paragraph','area'],
+  ['school.name','School full name','text'], ['school.short','School short name','text'],
+  ['school.board','Board','text'], ['school.classes','Classes','text'], ['school.address','School address','text'],
+  ['founder.name','Founder name','text'], ['founder.role','Founder role','text'],
+  ['founder.bio','Founder bio','area'], ['founder.portfolioUrl','Founder portfolio link','text'],
+  ['contact.email','Contact email','text'], ['contact.phoneDisplay','WhatsApp number (shown)','text'],
+  ['contact.whatsapp','WhatsApp number (digits only, for links)','text'], ['contact.hours','Academic hours','text'],
+  ['about.heading','About heading','text'], ['about.lead','About intro','area']
+];
+var LISTS = {
+  features: { label:'Home Features', fields:[['icon','Icon (emoji)','text'],['title','Title','text'],['text','Text','area'],['link','Link','text'],['label','Link label','text']],
+    blank:{icon:'⭐',title:'New feature',text:'',link:'/',label:'Open'} },
+  books: { label:'Books', fields:[['classLevel','Class (6-10)','number'],['subject','Subject','text'],['title','Book title','text'],['emoji','Icon (emoji)','text'],['description','Description','area'],['pdfUrl','Book PDF link (Google Drive etc.)','text']],
+    blank:{classLevel:10,subject:'',title:'New book',emoji:'📖',description:'',pdfUrl:''} },
+  papers: { label:'Papers', fields:[['classLevel','Class (6-10)','number'],['subject','Subject','text'],['title','Paper title','text'],['year','Year','text'],['type','Type','text'],['description','Description','area'],['fileUrl','Paper file link','text']],
+    blank:{classLevel:10,subject:'',title:'New paper',year:'',type:'Past Paper',description:'',fileUrl:''} },
+  guessPapers: { label:'Guess Papers', fields:[['classLevel','Class (6-10)','number'],['subject','Subject','text'],['title','Guess paper title','text'],['year','Year','text'],['type','Type','text'],['description','Description','area'],['fileUrl','File link','text']],
+    blank:{classLevel:10,subject:'',title:'New guess paper',year:'',type:'Guess Paper',description:'',fileUrl:''} },
+  posts: { label:'Blog Posts', fields:[['title','Title','text'],['slug','Slug (link name, small letters with -)','text'],['date','Date (YYYY-MM-DD)','text'],['excerpt','Short summary','area'],['body','Full post (blank line = new paragraph)','area']],
+    blank:{title:'New post',slug:'new-post',date:new Date().toISOString().slice(0,10),excerpt:'',body:''} },
+  faqs: { label:'FAQ (Google AI answers)', fields:[['q','Question','text'],['a','Answer','area']],
+    blank:{q:'New question?',a:''} }
+};
+var TABS = [['settings','Settings & Founder'],['features','Features'],['books','Books'],['papers','Papers'],
+  ['guessPapers','Guess Papers'],['posts','Blog'],['faqs','FAQ'],['advanced','Advanced (JSON)']];
+var activeTab = 'settings';
+
+function getPath(obj, path){ return path.split('.').reduce(function(o,k){ return o==null?o:o[k]; }, obj); }
+function setPath(obj, path, value){
+  var parts = path.split('.'); var o = obj;
+  for (var i=0;i<parts.length-1;i++){ if(!o[parts[i]]) o[parts[i]]={}; o=o[parts[i]]; }
+  o[parts[parts.length-1]] = value;
+}
+function fieldHtml(id, label, type, value){
+  var v = esc(value == null ? '' : value);
+  if (type === 'area') return '<div><label for="'+id+'">'+esc(label)+'</label><textarea id="'+id+'" data-field>'+v+'</textarea></div>';
+  return '<div><label for="'+id+'">'+esc(label)+'</label><input id="'+id+'" data-field type="'+(type==='number'?'number':'text')+'" value="'+v+'"></div>';
+}
+function renderTabs(){
+  document.getElementById('tabs').innerHTML = TABS.map(function(t){
+    return '<button type="button" data-tab="'+t[0]+'" class="'+(activeTab===t[0]?'active':'')+'">'+esc(t[1])+'</button>';
+  }).join('');
+  document.querySelectorAll('#tabs button').forEach(function(b){
+    b.addEventListener('click', function(){ collect(); activeTab = b.getAttribute('data-tab'); renderTabs(); renderTab(); });
+  });
+}
+function renderTab(){
+  var body = document.getElementById('tabBody');
+  if (activeTab === 'settings') {
+    body.innerHTML = '<div class="card"><h2>Settings &amp; Founder</h2><div class="grid2">' +
+      SETTINGS_FIELDS.map(function(f,i){ return fieldHtml('set-'+i, f[1], f[2], getPath(content, f[0])); }).join('') +
+      '</div><label for="aboutParas">About paragraphs (one paragraph per line)</label>' +
+      '<textarea id="aboutParas" style="min-height:140px">'+esc((content.about.paragraphs||[]).join('\n'))+'</textarea>' +
+      '<label for="privacyParas">Privacy paragraphs (one paragraph per line)</label>' +
+      '<textarea id="privacyParas" style="min-height:140px">'+esc((content.privacy.paragraphs||[]).join('\n'))+'</textarea></div>';
+    return;
+  }
+  if (activeTab === 'advanced') {
+    body.innerHTML = '<div class="card"><h2>Advanced — full content JSON</h2>' +
+      '<p class="hint">Only edit this if you know JSON. Everything on the website is in here.</p>' +
+      '<textarea id="jsonBox" style="min-height:480px;font-family:monospace;font-size:12px">'+esc(JSON.stringify(content,null,2))+'</textarea></div>';
+    return;
+  }
+  var def = LISTS[activeTab];
+  var items = content[activeTab] || [];
+  body.innerHTML = '<div class="card"><h2>'+esc(def.label)+' ('+items.length+')</h2>' +
+    '<p class="hint">Edit any item, delete items you do not need, or add a new one. Then press <b>Save all changes</b> at the top.</p>' +
+    items.map(function(item, idx){
+      return '<div class="item"><div class="item-head"><b>'+esc(item.title||item.q||('Item '+(idx+1)))+'</b>' +
+        '<button type="button" class="btn danger" data-del="'+idx+'">Delete</button></div><div class="grid2">' +
+        def.fields.map(function(f){ return fieldHtml('f-'+idx+'-'+f[0], f[1], f[2], item[f[0]]); }).join('') +
+        '</div></div>';
+    }).join('') +
+    '<p><button type="button" class="btn" id="addItem">+ Add new</button></p></div>';
+  body.querySelectorAll('[data-del]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      collect();
+      content[activeTab].splice(Number(btn.getAttribute('data-del')),1);
+      renderTab();
+    });
+  });
+  document.getElementById('addItem').addEventListener('click', function(){
+    collect();
+    content[activeTab].push(JSON.parse(JSON.stringify(def.blank)));
+    renderTab();
+    window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+  });
+}
+// Read current tab inputs back into `content`.
+function collect(){
+  if (!content) return true;
+  if (activeTab === 'settings') {
+    SETTINGS_FIELDS.forEach(function(f,i){
+      var el = document.getElementById('set-'+i);
+      if (el) setPath(content, f[0], el.value);
+    });
+    var ap = document.getElementById('aboutParas');
+    if (ap) content.about.paragraphs = ap.value.split('\n').map(function(s){return s.trim();}).filter(Boolean);
+    var pp = document.getElementById('privacyParas');
+    if (pp) content.privacy.paragraphs = pp.value.split('\n').map(function(s){return s.trim();}).filter(Boolean);
+    // Keep founder contact in sync with contact section.
+    content.founder.email = content.contact.email;
+    content.founder.phoneDisplay = content.contact.phoneDisplay;
+    content.founder.whatsapp = content.contact.whatsapp;
+    return true;
+  }
+  if (activeTab === 'advanced') {
+    var box = document.getElementById('jsonBox');
+    if (!box) return true;
+    try { content = JSON.parse(box.value); return true; }
+    catch(e){ showMsg('JSON is not valid: ' + e.message + ' — nothing was saved.', false); return false; }
+  }
+  var def = LISTS[activeTab];
+  (content[activeTab]||[]).forEach(function(item, idx){
+    def.fields.forEach(function(f){
+      var el = document.getElementById('f-'+idx+'-'+f[0]);
+      if (el) item[f[0]] = f[2]==='number' ? Number(el.value||0) : el.value;
+    });
+  });
+  return true;
+}
+function openPanel(){
+  document.getElementById('loginBox').hidden = true;
+  document.getElementById('panel').hidden = false;
+  document.getElementById('logoutBtn').hidden = false;
+  renderTabs(); renderTab();
+}
+function loadContent(){
+  return fetch('/api/admin/content').then(function(r){
+    if (!r.ok) throw new Error('not signed in');
+    return r.json();
+  }).then(function(data){ content = data; openPanel(); });
+}
+document.getElementById('loginForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var btn = document.getElementById('loginBtn'); btn.disabled = true;
+  fetch('/api/admin/login', {method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({password: document.getElementById('password').value})})
+    .then(function(r){ return r.json().then(function(d){ return {ok:r.ok, d:d}; }); })
+    .then(function(res){
+      if (!res.ok) throw new Error(res.d.error || 'Login failed.');
+      document.getElementById('password').value = '';
+      return loadContent();
+    })
+    .then(function(){ showMsg('Welcome, Abdullah Gondal! Edit anything, then press Save.', true); })
+    .catch(function(err){ showMsg(err.message, false); })
+    .finally(function(){ btn.disabled = false; });
+});
+document.getElementById('logoutBtn').addEventListener('click', function(){
+  fetch('/api/admin/logout', {method:'POST'}).then(function(){ location.reload(); });
+});
+document.getElementById('saveBtn').addEventListener('click', function(){
+  if (!collect()) return;
+  var btn = this; btn.disabled = true;
+  fetch('/api/admin/content', {method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify(content)})
+    .then(function(r){ return r.json().then(function(d){ return {ok:r.ok, d:d}; }); })
+    .then(function(res){
+      if (!res.ok) throw new Error(res.d.error || 'Save failed.');
+      showMsg(res.d.message || 'Saved!', true);
+    })
+    .catch(function(err){ showMsg(err.message, false); })
+    .finally(function(){ btn.disabled = false; });
+});
+document.getElementById('exportBtn').addEventListener('click', function(){
+  if (!collect()) return;
+  var blob = new Blob([JSON.stringify(content,null,2)], {type:'application/json'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'scholix-content-backup.json'; a.click();
+  URL.revokeObjectURL(a.href);
+});
+document.getElementById('importFile').addEventListener('change', function(){
+  var file = this.files[0]; if (!file) return;
+  file.text().then(function(text){
+    content = JSON.parse(text);
+    renderTabs(); renderTab();
+    showMsg('Backup loaded. Press "Save all changes" to apply it.', true);
+  }).catch(function(){ showMsg('That file is not a valid backup.', false); });
+  this.value = '';
+});
+// If already signed in (cookie), open the panel directly.
+loadContent().catch(function(){ /* stay on login */ });
+</script>
+</body>
+</html>
